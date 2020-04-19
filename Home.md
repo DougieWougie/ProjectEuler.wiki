@@ -22,6 +22,26 @@ Not terribly efficient but it gets the correct answer. So how can we improve the
 
 Now, a(n) and b(n+1) are co-prime – the only positive integer that divides them both is 1. This has a useful property, that lcm(a,b)=ab. Thing is, I can’t see how to incorporate it…
 
+## Problem 11 - Largest product in a grid
+I’m beginning to like R. You can capture table data from a connection (a generalised file), one of which is the clipboard, to a data frame.
+
+4 consecutive numbers
+
+I’m beginning to like R. You can capture table data from a connection (a generalised file), one of which is the clipboard, to a data frame.
+
+problem.matrix <- 
+    as.matrix(read.table("clipboard",sep=" "))
+
+This gives a 20×20 matrix. Awesome. Although this all goes askew once Visual Studio is involved – I added a text file containing the data to the solution explorer and discovered it gets encoded in some fantastic way introducing a Byte Order Mark (BOM) so I needed to specify the encoding scheme.
+
+--
+
+The problem is to find the greatest product of four adjacent numbers (horizontally, vertically or diagonally) in a 20×20 grid. I’m approaching this by considering the products of multiple matrices.
+
+Consider that the solution cannot lie, for example, in the last 3 columns because we need 4 numbers. So let’s consider a 17×17 matrix being moved along and down the data.
+
+Remember to repeat this from right to left as there are two diagonal directions. The same approach can be taken for the rows, using a 17×20 matrix and for the columns using a 20×17 matrix.
+
 ## Problem 10 - 
 Project Euler problem 25 is to find the index of the first Fibonacci number of 1000 characters. I used the [gmp library](https://gmplib.org/manual/Fibonacci-Numbers-Algorithm.html#Fibonacci-Numbers-Algorithm) – I couldn’t find a way to get the length of a bigz data type so converted it to a string.
 
