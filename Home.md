@@ -34,7 +34,7 @@ problem.matrix <-
 
 This gives a 20×20 matrix. Awesome. Although this all goes askew once Visual Studio is involved – I added a text file containing the data to the solution explorer and discovered it gets encoded in some fantastic way introducing a Byte Order Mark (BOM) so I needed to specify the encoding scheme.
 
---
+![Moving frames of sub-matrices](https://github.com/DougieWougie/ProjectEuler/blob/master/matrix_diagonal.png)
 
 The problem is to find the greatest product of four adjacent numbers (horizontally, vertically or diagonally) in a 20×20 grid. I’m approaching this by considering the products of multiple matrices.
 
@@ -42,7 +42,10 @@ Consider that the solution cannot lie, for example, in the last 3 columns becaus
 
 Remember to repeat this from right to left as there are two diagonal directions. The same approach can be taken for the rows, using a 17×20 matrix and for the columns using a 20×17 matrix.
 
-## Problem 10 - 
+## Problem 10 - Summation of primes
 Project Euler problem 25 is to find the index of the first Fibonacci number of 1000 characters. I used the [gmp library](https://gmplib.org/manual/Fibonacci-Numbers-Algorithm.html#Fibonacci-Numbers-Algorithm) – I couldn’t find a way to get the length of a bigz data type so converted it to a string.
 
 The gmp [fibnum](https://rdrr.io/cran/gmp/man/fibonacci.html) function is quick.
+
+## Problem 7 - The 10001st prime number
+I used a function for finding primes, it keeps coming up. It takes an integer and returns true or false by discounting even numbers except 2 and checking for divisibility up to the integer’s square root. If you consider n=sqrt{n} x sqrt{n} then if you have not found a number that divides into n evenly once reaching sqrt{n}, its factors can only be one and itself. This significantly reduces processing time and appears to be how my HP40gs works out its ISPRIME() function.
