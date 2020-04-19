@@ -1,5 +1,28 @@
-Welcome to the ProjectEuler wiki!
+# Welcome to the ProjectEuler wiki!
 
 I originally hosted these solutions on my Blog but I've migrated it here because I got fed up with Wordpress. These are just extracts from the original posts without the code.
 
-* Problem 19 - [Counting Sundays]
+## Problem 19 - Counting Sundays
+Brute force solution in R but it let me play around with the way R handles dates. Seems more straight forward than in many languages (looking at you Java).
+
+Used a for loop initially but found that it wouldn’t iterate Date types. Could probably look into that in the future.
+
+## Problem 12 - First triangular number with 500 divisors
+OK so today I’m trying problem 12 – find the first triangular number with over 500 divisors. This is the first Project Euler problem I’ve really struggled to find a solution in a reasonable amount of time.
+
+What’s a triangular number? It is the sequence found by summing all the natural numbers, for example the third number is 1+2+3=6. Interestingly, it counts objects arranged as a triangle.
+
+![Melchoir / CC BY-SA (https://creativecommons.org/licenses/by-sa/3.0)](https://upload.wikimedia.org/wikipedia/commons/1/1c/First_six_triangular_numbers.svg)
+
+This also has closed form Tn=∑ni=1i=n(n+1)2.
+
+I started with a brute force approach – iterate through the triangular numbers and test if the number of divisors is greater than 500. I’m using the “numbers” package’s Sigma function to implement divisor function σx(n)=∑d|ndx where σ0(n) gives the total number of factors for a given number. That requires a loop, which is going to dominate for large n, so O(n2).
+
+Not terribly efficient but it gets the correct answer. So how can we improve the algorithm? Reducing the number of times we repeat the loop would be a good place to start.
+
+Now, a(n) and b(n+1) are co-prime – the only positive integer that divides them both is 1. This has a useful property, that lcm(a,b)=ab. Thing is, I can’t see how to incorporate it…
+
+## Problem 10 - 
+Project Euler problem 25 is to find the index of the first Fibonacci number of 1000 characters. I used the [gmp library](https://gmplib.org/manual/Fibonacci-Numbers-Algorithm.html#Fibonacci-Numbers-Algorithm) – I couldn’t find a way to get the length of a bigz data type so converted it to a string.
+
+The gmp [fibnum](https://rdrr.io/cran/gmp/man/fibonacci.html) function is quick.
