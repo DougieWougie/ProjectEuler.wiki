@@ -1,0 +1,1 @@
+Finding the sum of digits in 100! is fairly easy in Python except math.factorial returns an integer which isn't iterable, so converted to a string which is.
